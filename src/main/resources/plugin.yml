@@ -1,0 +1,17 @@
+name: PolityCraft
+version: '1.0.0'
+main: dev.politycraft.PolityCraftPlugin
+api-version: '26.3'
+softdepend: [Strata]
+authors: [PolityCraft]
+description: Autonomous village-polity simulation with chunk tickets, growth, linked storage, NPC elections, trade routes, crime deterrence, and territorial warfare.
+commands:
+  polity:
+    description: Inspect autonomous village polities or administer simulation state.
+    usage: /polity <info|gov|government|chronicle|repay|politics|economy|history|trade|diplomacy|war|donate|buy|hire|bail|parley|appease|admin>
+    permission: politycraft.use
+permissions:
+  politycraft.use:
+    default: true
+  politycraft.admin:
+    default: op

@@ -1,0 +1,192 @@
+territory:
+  founding-enabled: true
+  initial-radius-chunks: 2
+  max-radius-chunks: 7
+  buffer-blocks: 24
+  min-founding-gap-chunks: 3
+
+chunk-tickets:
+  enabled: true
+  max-active-polities: 8
+  ticket-radius-chunks: 4
+  max-tickets-per-polity: 81
+  keep-corridor-loaded: true
+  max-corridor-tickets: 24
+  recent-visit-seconds: 1800
+
+simulation:
+  # Balanced high-TPS cadences preserving smooth movement and 6 blocks/sec build speed
+  construction-interval-ticks: 10
+  routine-interval-ticks: 8
+  tactical-interval-ticks: 16
+  economy-interval-ticks: 200
+  interval-ticks: 400
+  audit-interval-ticks: 1200
+  # Last-resort escape: break a natural block only when completely stuck with no walkable way out
+  stuck-escape:
+    enabled: true
+    stuck-seconds: 6
+    cooldown-ms: 2500
+    max-blocks-per-minute: 6
+    max-blocks-per-episode: 3
+    route-check-ms: 1500
+
+visuals:
+  # Native Minecraft Villagers with a single chest/sleeve-anchored ItemDisplay prop
+  single-chest-prop: true
+
+economy:
+  stock-cap: 1000000
+  food-per-resident-divisor: 5
+  golem-iron-cost: 36
+  horse-guard-iron-cost: 24
+  repair-cooldown-seconds: 20
+  farmer-harvest-yield: 6
+  lumberjack-log-yield: 6
+  miner-stone-yield: 6
+  caravan-payment-multiplier: 1.0
+  market-enabled: true
+  industry-enabled: true
+
+building:
+  # Generous 4-block avenues between buildings & farms so roofs, porches, and yards never crowd
+  min-clearance-blocks: 4
+  max-slope-blocks: 3
+  builder-work-radius: 9
+  remove-site-sign-on-complete: true
+  upgrade-enabled: true
+  aqueduct-radius: 18
+  aqueduct-water-capacity-factor: 2
+  repair-job-timeout-seconds: 600
+
+expansion:
+  max-concurrent-jobs: 3
+  build-blocks-per-tick: 3
+  settlement-to-hamlet-pop: 5
+  hamlet-to-village-pop: 9
+  village-to-town-pop: 14
+  town-to-city-pop: 22
+  city-to-kingdom-pop: 32
+  demotion-grace-seconds: 180
+  job-stall-minutes: 5
+  ruin-reclaim-cooldown-seconds: 900
+
+migration:
+  enabled: true
+  base-housing-cap: 2
+  arrival-cooldown-seconds: 45
+  emergency-rescue-cooldown-seconds: 20
+  breed-cooldown-seconds: 90
+  marriage-cooldown-seconds: 90
+  max-children-per-couple: 2
+  child-grow-seconds: 210
+
+politics:
+  term-seconds: 7200
+  protest-min-population: 6
+  protest-approval-threshold: 30
+  protest-cooldown-seconds: 720
+  protest-streak-required: 5
+  strike-streak-required: 2
+  strike-warning-seconds: 45
+  strike-escalation-seconds: 180
+  strike-cooldown-seconds: 300
+  authoritarian-crackdown-chance: 0.16
+  coup-stability-threshold: 14
+  coup-cooldown-seconds: 2400
+  regime-change-cooldown-seconds: 3600
+  noticeboard-refresh-seconds: 25
+  leader-bodyguard-enabled: true
+  riot-min-population: 8
+  riot-duration-seconds: 100
+  riot-fire-chance: 0.35
+  anarchy-enabled: true
+  anarchy-min-population: 10
+  anarchy-stability-threshold: 5
+  celebration-seconds: 45
+  parley-emerald-cost: 12
+  parley-min-seconds: 300
+  comeback-cooldown-seconds: 600
+  comeback-population: 5
+  comeback-food: 12
+
+trade:
+  enabled: true
+  max-distance-blocks: 1200
+  surplus-threshold: 22
+  deficit-threshold: 22
+  batch-size: 12
+  dispatch-cooldown-seconds: 90
+  escort-enabled: true
+
+crime:
+  witness-range: 18
+  theft-hearing-range: 20
+  wanted-seconds: 180
+  escaped-convict-seconds: 1800
+  response-radius: 52
+  pursuit-radius: 64
+  guard-leash-blocks: 52
+  protect-all-claim-blocks: false
+  decay-seconds: 86400
+  lock-gates-on-alarm: true
+  alarm-lock-seconds: 30
+  jail-enabled: true
+  jail-base-seconds: 25
+  jail-lethal-heat-threshold: 5
+  curfew-enabled: true
+  npc-crime-enabled: true
+  militia-chase-speed: 0.68
+  militia-patrol-speed: 0.48
+  militia-damage: 5.5
+  militia-attack-cooldown-millis: 1050
+  horse-guard-enabled: true
+  horse-guard-damage: 9.0
+  horse-guard-speed: 1.32
+  horse-guard-resist-seconds: 18
+  reparations-enabled: true
+  reparations-cooldown-seconds: 60
+  labor-enabled: true
+  labor-seconds: 180
+  labor-log-quota: 12
+  labor-stone-quota: 16
+  labor-escape-radius: 32
+  labor-free-radius: 56
+  labor-outside-min-blocks: 42
+  labor-outside-max-blocks: 96
+  involuntary-manslaughter-window-seconds: 20
+
+war:
+  enabled: true
+  declaration-cost-coins: 20
+  founding-grace-seconds: 180
+  declaration-food-cost: 20
+  declaration-iron-cost: 12
+  peace-cooldown-seconds: 1200
+  max-war-distance-chunks: 64
+  breach-interval-seconds: 4
+  gate-breach-hits: 3
+  wall-breach-hits: 5
+  war-score-to-win: 100
+  bell-capture-score: 60
+  breach-score: 4
+  guard-kill-score: 12
+  max-annexed-chunks-per-war: 3
+  post-war-repair-delay-seconds: 60
+  max-duration-seconds: 900
+  bell-capture-strikes: 3
+  bell-capture-cooldown-seconds: 60
+  bell-capture-decay-seconds: 10
+  breach-decay-seconds: 30
+
+villages:
+  # Restore village records from world-PDC backups when a polity record is missing.
+  # Leave off unless recovering: restoring from backups can recreate ghost towns.
+  restore-missing-enabled: false
+
+bridge:
+  # Publish settlement territory and building/farmland footprints to Strata,
+  # and listen for Strata erosion inside settlements.
+  enabled: true
+  publish-interval-ticks: 200
+  erosion-repair-cooldown-seconds: 20

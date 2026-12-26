@@ -1,0 +1,55 @@
+# Strata — slow geological erosion for Paper worlds.
+
+# Run the geological clock at all.
+enabled: true
+
+# The clock works one square tile at a time. Between tiles it sleeps.
+#   tile-chunks: how many chunks wide a tile is (4 => 64x64 blocks)
+#   epoch-seconds: real seconds between tiles
+#   epochs-per-visit: how many geological epochs a tile gets each visit
+#   radius-chunks: how far from the world spawn the clock wanders
+# A full sweep of the default radius is 9x9 = 81 tiles => ~27 minutes.
+tile-chunks: 4
+epoch-seconds: 20
+epochs-per-visit: 5
+radius-chunks: 16
+
+# Global multiplier on how much erosion every epoch does.
+erosion-strength: 1.0
+
+# Per-process multipliers (1.0 = default rate).
+hydraulic-strength: 1.0
+meander-strength: 1.0
+coastal-strength: 1.0
+
+# A cell needs at least this much upstream catchment (in blocks) before a
+# stream is strong enough to cut its bed.
+river-threshold: 30.0
+
+# Processes.
+hydraulic: true
+meander: true
+coastal: true
+slope-relaxation: true
+
+# Cap on how many loose blocks may slide per tile per epoch.
+max-slope-moves: 400
+
+# Never touch a column that has player-placed blocks recorded in it.
+respect-player-blocks: true
+
+# Save the original blocks of every column erosion is about to change, so
+# /strata undo can put the terrain back. Stored in plugins/Strata/journal.
+undo-journal: true
+
+# Worlds the clock is allowed to edit. Empty = every normal overworld.
+worlds: []
+
+# Bridge with settlement plugins (PolityCraft).
+# A settlement plugin publishes its claimed chunks and building/farmland
+# footprints; protected columns are skipped by every erosion process.
+bridge:
+  # Freeze every column in claimed settlement territory.
+  protect-territory: true
+  # Freeze every column inside published structure and farmland boxes.
+  protect-structures: true

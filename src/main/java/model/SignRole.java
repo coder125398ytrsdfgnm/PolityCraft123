@@ -1,0 +1,14 @@
+package dev.politycraft.model;
+
+public enum SignRole {
+   BUILD_SITE,
+   NOTICE_POLITICS,
+   NOTICE_DECREES,
+   NOTICE_WANTED,
+   NOTICE_BUILDS,
+   STRUCTURE_PLAQUE,
+   MARKET_PRICE,
+   PROTEST_SIGN,
+   STRIKE_SIGN,
+   NOTICE_DIPLOMACY;
+}

@@ -1,0 +1,16 @@
+name: Strata
+version: '${project.version}'
+main: dev.strata.StrataPlugin
+api-version: '26.3'
+authors: [Strata]
+description: Slow geological erosion for Paper worlds. Rivers bend, coasts retreat, loose ground relaxes.
+commands:
+  strata:
+    description: Inspect or control the Strata geological clock.
+    usage: /strata help
+    aliases: [geo, geology]
+permissions:
+  strata.admin:
+    default: op
+  strata.use:
+    default: true
